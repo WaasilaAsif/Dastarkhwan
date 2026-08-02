@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dastarkhwan — A CSS Comfort Food Story</title>
+<style>
+/* ============================================================
+   DASTARKHWAN — top-down Pakistani family meal in CSS
+   One 22s master timeline choreographs every actor.
+   JS is used only to scatter rice grains + mirror hover on tap.
+   ============================================================ */
+:root{
+  --T: 22s;                    /* master loop duration */
+  --rug-a:#7c261c; --rug-b:#5f1c14;
+  --wood1:#8a5a33; --wood2:#7a4c28; --wood3:#5f3a1e;
+  --brass1:#f2c96e; --brass2:#b8802f; --brass3:#8f5e1d; --brass4:#fbe3a3;
+  --rice-w:#fdf6e3; --rice-y:#f0b429; --saffron:#e07b12;
+  --chicken:#9c5a2b; --chicken-d:#7a411c;
+  --mint:#3f9d6b; --mint-d:#2f7a51;
+  --cream:#fbf3e4; --cream-d:#efe2c8;
+  --terra:#c9714b;
+  --skin:#e9b287; --skin-d:#d69a6e;
+  --henna:#7e3b21;
+  --lassi:#f7f2e6;
+  --red:#a33327;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;}
+body{
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255,190,120,.14), transparent 62%),
+    radial-gradient(1.6px 1.6px at 25% 20%, rgba(250,225,180,.10) 40%, transparent 41%),
+    var(--rug-a);
+  background-color:var(--rug-a);
+  display:grid; place-items:center; overflow:hidden;
+}
+/* woven rug texture under everything */
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none;
+  background:
+    repeating-radial-gradient(circle at 50% 50%, transparent 0 46px, rgba(0,0,0,.06) 46px 48px),
+    repeating-conic-gradient(from 0deg, rgba(255,220,170,.05) 0deg 6deg, transparent 6deg 12deg),
+    radial-gradient(circle at 50% 50%, var(--rug-a) 0 58%, var(--rug-b) 100%);
+}
+body::after{ /* rug dot border pattern */
+  content:""; position:fixed; inset:0; pointer-events:none;
+  background:
+    radial-gradient(2.5px 2.5px at 10px 10px, rgba(250,230,190,.28) 45%, transparent 46%);
+  background-size:34px 34px;
+  -webkit-mask: radial-gradient(circle at 50% 50%, transparent 0 47%, #000 48%);
+          mask: radial-gradient(circle at 50% 50%, transparent 0 47%, #000 48%);
+  opacity:.5;
+}
+
+.stage-wrap{
+  width:min(96vmin, 780px); aspect-ratio:1/1;
+  container-type:size;
+  position:relative; z-index:1;
+}
+.stage{position:absolute; inset:0;}
+.stage *, .stage *::before, .stage *::after{position:absolute;}
+
+/* ---------- helpers ---------- */
+.abs{position:absolute;}
+
+/* ============================================================
+   THE TABLE — circular sheesham wood, grain from gradients only
+   ============================================================ */
+.table{
+  left:3cqw; top:3cqw; width:94cqw; height:94cqw; border-radius:50%;
+  background:
+    /* soft window light from top-left */
+    radial-gradient(circle at 36% 32%, rgba(255,225,170,.22), transparent 55%),
+    /* growth rings */
+    repeating-radial-gradient(circle at 47% 44%,
+      var(--wood1) 0 1.9cqw, var(--wood2) 1.9cqw 2.15cqw,
+      var(--wood1) 2.15cqw 3.9cqw, #815330 3.9cqw 4.1cqw),
+    /* straight grain streaks */
+    repeating-linear-gradient(84deg, rgba(60,35,15,.10) 0 .35cqw, transparent .35cqw 2.6cqw),
+    var(--wood1);
+  box-shadow:
+    inset 0 0 0 1.4cqw var(--wood3),
+    inset 0 0 0 1.9cqw #6b421f,
+    inset 0 0 9cqw rgba(40,20,5,.35),
+    0 2.2cqw 5cqw rgba(30,8,4,.55);
+}
+/* carved rim detail */
+.table::after{
+  content:""; inset:2.6cqw; border-radius:50%;
+  background:repeating-conic-gradient(from 8deg, rgba(255,215,150,.10) 0deg 2deg, transparent 2deg 9deg);
+  -webkit-mask:radial-gradient(circle, transparent 0 44.2cqw, #000 44.3cqw);
+          mask:radial-gradient(circle, transparent 0 44.2cqw, #000 44.3cqw);
+}
+
+/* ============================================================
+   CENTERPIECE — brass handi of chicken biryani
+   ============================================================ */
+.handi{
+  left:31cqw; top:31cqw; width:38cqw; height:38cqw; border-radius:50%;
+  background:
+    conic-gradient(from 0deg,
+      var(--brass1) 0deg, var(--brass2) 55deg, var(--brass4) 105deg,
+      var(--brass2) 165deg, var(--brass3) 215deg, var(--brass1) 275deg,
+      var(--brass4) 320deg, var(--brass1) 360deg);
+  box-shadow:
+    0 1.4cqw 3.4cqw rgba(35,12,2,.5),
+    inset 0 0 1cqw rgba(255,240,200,.7);
+}
+/* hammered brass texture on the rim */
+.handi::before{
+  content:""; inset:0; border-radius:50%;
+  background:radial-gradient(1cqw 1cqw at 1.4cqw 1.4cqw, rgba(90,55,10,.35) 40%, transparent 45%);
+  background-size:3.4cqw 3.4cqw;
+  -webkit-mask:radial-gradient(circle, transparent 0 15.6cqw, #000 15.8cqw);
+          mask:radial-gradient(circle, transparent 0 15.6cqw, #000 15.8cqw);
+  opacity:.7;
+}
+/* two brass handles */
+.handi-handle{
+  width:7cqw; height:3cqw; border-radius:3cqw;
+  background:linear-gradient(180deg, var(--brass4), var(--brass3));
+  box-shadow:0 .5cqw 1cqw rgba(35,12,2,.4);
+  top:47.7cqw;
+}
+.handi-handle.l{left:24.6cqw;} .handi-handle.r{left:68.4cqw;}
+
+.biryani{
+  left:34.5cqw; top:34.5cqw; width:31cqw; height:31cqw; border-radius:50%;
+  background:
+    radial-gradient(circle at 30% 28%, rgba(255,255,255,.30), transparent 40%),
+    radial-gradient(7cqw 6cqw at 24% 60%, var(--rice-w) 0 42%, transparent 60%),
+    radial-gradient(8cqw 7cqw at 70% 30%, var(--rice-w) 0 40%, transparent 58%),
+    radial-gradient(6cqw 6cqw at 62% 74%, #fceccb 0 45%, transparent 62%),
+    radial-gradient(9cqw 8cqw at 42% 40%, var(--rice-y) 0 40%, transparent 62%),
+    radial-gradient(7cqw 7cqw at 78% 58%, var(--saffron) 0 30%, transparent 55%),
+    radial-gradient(circle, #f6d98a 0 60%, #eec468 100%);
+  box-shadow:inset 0 .8cqw 2.2cqw rgba(120,60,5,.35);
+  animation:biryaniLife var(--T) ease-in-out infinite;
+}
+@keyframes biryaniLife{
+  0%,33%,38%,49%,56%,100%{transform:scale(1);}
+  35%,36%{transform:scale(1.015);} /* rice shifts on scoop 1 */
+  52%,53%{transform:scale(1.015);} /* rice shifts on scoop 2 */
+}
+/* toasted mound highlights */
+.biryani::after{
+  content:""; inset:9%; border-radius:50%;
+  background:
+    radial-gradient(1cqw .45cqw at 30% 30%, rgba(150,80,10,.30) 60%, transparent 61%),
+    radial-gradient(1cqw .45cqw at 66% 22%, rgba(150,80,10,.25) 60%, transparent 61%),
+    radial-gradient(1cqw .45cqw at 20% 64%, rgba(150,80,10,.25) 60%, transparent 61%),
+    radial-gradient(1cqw .45cqw at 74% 70%, rgba(150,80,10,.28) 60%, transparent 61%);
+}
+
+/* rice grains scattered by 12 lines of JS */
+#grains{left:34.5cqw; top:34.5cqw; width:31cqw; height:31cqw; pointer-events:none;}
+.grain{
+  width:1.55cqw; height:.5cqw; border-radius:.5cqw;
+  background:var(--rice-w);
+  box-shadow:0 .12cqw .12cqw rgba(120,60,5,.25);
+}
+.grain.saff{background:linear-gradient(90deg, var(--rice-y), var(--saffron));}
+
+/* chicken drumsticks nestled in the rice — meat end + protruding bone */
+.chicken{
+  width:5.6cqw; height:8.4cqw;
+  filter:drop-shadow(0 .35cqw .6cqw rgba(120,60,5,.4));
+}
+/* the meaty roasted end */
+.chicken .meat{
+  left:0; top:2.4cqw; width:5.6cqw; height:6cqw;
+  border-radius:52% 48% 48% 52%/60% 60% 42% 42%;
+  background:
+    radial-gradient(1.4cqw 1.1cqw at 34% 30%, #c68142 0 40%, transparent 55%),
+    radial-gradient(circle at 40% 36%, #b7743c, var(--chicken) 52%, var(--chicken-d) 92%);
+  box-shadow:inset -0.5cqw -0.6cqw 1cqw rgba(70,35,10,.55), inset .3cqw .3cqw .5cqw rgba(255,200,140,.4);
+}
+/* crispy char flecks + roast texture on the meat */
+.chicken .meat::after{
+  content:""; inset:12% 14%;
+  border-radius:inherit;
+  background:
+    radial-gradient(.55cqw .4cqw at 32% 40%, rgba(90,45,12,.6) 55%, transparent 60%),
+    radial-gradient(.5cqw .35cqw at 62% 30%, rgba(90,45,12,.5) 55%, transparent 60%),
+    radial-gradient(.45cqw .35cqw at 54% 62%, rgba(90,45,12,.55) 55%, transparent 60%),
+    radial-gradient(.4cqw .3cqw at 30% 66%, rgba(110,55,15,.45) 55%, transparent 60%);
+}
+/* the bone shaft rising out of the meat */
+.chicken .bone{
+  left:2.05cqw; top:-0.2cqw; width:1.5cqw; height:3.6cqw;
+  border-radius:.75cqw .75cqw .3cqw .3cqw;
+  background:linear-gradient(90deg, #d8c4a0, #f4ecd9 45%, #fff8ec 55%, #e6d7bd);
+  box-shadow:0 .15cqw .3cqw rgba(120,80,30,.3);
+}
+/* rounded knuckle at the bone tip */
+.chicken .bone::before{
+  content:""; left:-0.55cqw; top:-0.9cqw; width:2.6cqw; height:2cqw;
+  border-radius:50%;
+  background:radial-gradient(circle at 38% 32%, #fffaf0, #ecdfc6 60%, #d6c5a2);
+  box-shadow:inset -0.2cqw -0.2cqw .3cqw rgba(150,110,50,.35), 0 .12cqw .25cqw rgba(120,80,30,.3);
+}
+/* little tendon nub where bone meets meat */
+.chicken .bone::after{
+  content:""; left:.1cqw; top:3cqw; width:1.3cqw; height:1cqw; border-radius:50%;
+  background:radial-gradient(circle, #e8d4b2, #cbb488);
+}
+.chicken.c1{left:37.5cqw; top:37cqw; transform:rotate(-28deg);}
+.chicken.c2{left:51cqw; top:40cqw; transform:rotate(38deg) scale(.94);}
+.chicken.c3{left:44cqw; top:52cqw; transform:rotate(150deg) scale(.9);}
+
+/* mint leaves */
+.leaf{
+  width:2.5cqw; height:1.15cqw; border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+  background:linear-gradient(90deg, var(--mint), var(--mint-d));
+  clip-path:polygon(0 50%, 18% 8%, 60% 0, 100% 42%, 100% 58%, 60% 100%, 18% 92%);
+}
+.leaf::after{content:""; left:8%; top:44%; width:84%; height:12%; background:rgba(255,255,255,.35); border-radius:1cqw;}
+.leaf.m1{left:48cqw; top:37cqw; transform:rotate(28deg);}
+.leaf.m2{left:41cqw; top:47.5cqw; transform:rotate(-40deg);}
+.leaf.m3{left:55cqw; top:52cqw; transform:rotate(70deg); width:2.1cqw;}
+.leaf.m4{left:47.5cqw; top:57.5cqw; transform:rotate(-8deg);}
+
+/* coriander flecks */
+.coriander{
+  left:34.5cqw; top:34.5cqw; width:31cqw; height:31cqw; border-radius:50%;
+  background:
+    radial-gradient(.5cqw .5cqw at 30% 44%, var(--mint-d) 45%, transparent 50%),
+    radial-gradient(.45cqw .45cqw at 58% 30%, var(--mint) 45%, transparent 50%),
+    radial-gradient(.45cqw .45cqw at 70% 46%, var(--mint-d) 45%, transparent 50%),
+    radial-gradient(.5cqw .5cqw at 36% 68%, var(--mint) 45%, transparent 50%),
+    radial-gradient(.4cqw .4cqw at 62% 66%, var(--mint-d) 45%, transparent 50%),
+    radial-gradient(.4cqw .4cqw at 48% 32%, var(--mint) 45%, transparent 50%);
+  pointer-events:none;
+}
+
+/* lemon slice garnish */
+.lemon{
+  left:57.5cqw; top:36.5cqw; width:5cqw; height:5cqw; border-radius:50%;
+  background:
+    repeating-conic-gradient(from 10deg, #fff8d8 0deg 3deg, #f6d13c 3deg 45deg),
+    #f6d13c;
+  box-shadow:inset 0 0 0 .55cqw #f0bf17, inset 0 0 0 .78cqw #fff6cf, 0 .3cqw .6cqw rgba(140,90,5,.35);
+  transform:rotate(15deg);
+}
+.lemon::after{content:""; inset:44% 44%; border-radius:50%; background:#fff3bd;}
+
+/* green chilies */
+.chili{
+  width:4.6cqw; height:1.15cqw; border-radius:1cqw;
+  background:linear-gradient(180deg, #55a047, #2e7031);
+}
+.chili::before{content:""; right:-0.5cqw; top:.1cqw; width:1.2cqw; height:.85cqw; border-radius:50%; background:#2e7031; transform:rotate(20deg);}
+.chili::after{content:""; left:-0.9cqw; top:.15cqw; width:1.2cqw; height:.7cqw; border-radius:1cqw; background:#3c6b2a;}
+.chili.h1{left:43cqw; top:42.5cqw; transform:rotate(-30deg);}
+.chili.h2{left:50cqw; top:59cqw; transform:rotate(160deg);}
+
+/* ============================================================
+   STEAM — top-down: soft blooming puffs drifting off the pot
+   ============================================================ */
+.steam{
+  left:38cqw; top:38cqw; width:24cqw; height:24cqw; pointer-events:none; z-index:40;
+  animation:steamMood var(--T) ease-in-out infinite;
+}
+@keyframes steamMood{ /* parts on each dip, swells at the flourish */
+  0%,33%,38%,50%,56%,80%,92%,100%{opacity:.85; transform:scale(1);}
+  35%,36%{opacity:.28; transform:scale(1.25,1);}   /* scoop 1 dip */
+  52%,53%{opacity:.28; transform:scale(1.25,1);}   /* scoop 2 dip */
+  84%,88%{opacity:1; transform:scale(1.12);}        /* flourish */
+}
+.puff{
+  left:50%; top:50%; width:7cqw; height:7cqw; margin:-3.5cqw; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,255,255,.55), rgba(255,255,255,0) 68%);
+  filter:blur(.35cqw);
+  animation:puff 3.6s ease-out infinite;
+}
+@keyframes puff{
+  0%  {transform:translate(0,0) scale(.35); opacity:0;}
+  18% {opacity:.75;}
+  100%{transform:translate(var(--dx), var(--dy)) scale(1.9); opacity:0;}
+}
+.puff.p1{--dx:-6cqw; --dy:-7cqw; animation-delay:0s;}
+.puff.p2{--dx: 7cqw; --dy:-5cqw; animation-delay:.9s;}
+.puff.p3{--dx:-7cqw; --dy: 5cqw; animation-delay:1.7s; width:6cqw;height:6cqw;margin:-3cqw;}
+.puff.p4{--dx: 5cqw; --dy: 7cqw; animation-delay:2.5s;}
+.puff.p5{--dx: 0cqw; --dy:-9cqw; animation-delay:3.1s; width:5.4cqw;height:5.4cqw;margin:-2.7cqw;}
+/* extra wisps that wake on hover / tap */
+.puff.boost{opacity:0; animation:puff 2.3s ease-out infinite; transition:none;}
+.puff.b1{--dx:-9cqw; --dy:-2cqw; animation-delay:.4s;}
+.puff.b2{--dx: 9cqw; --dy: 2cqw; animation-delay:1.4s;}
+.stage-wrap:hover .puff.boost, .stage-wrap.touch .puff.boost{opacity:1;}
+
+/* ============================================================
+   SUPPORTING DISHES
+   ============================================================ */
+
+/* --- jalebi plate, top-left --- */
+.jalebi-plate{
+  left:16cqw; top:14cqw; width:18cqw; height:18cqw; border-radius:50%;
+  background:radial-gradient(circle at 35% 32%, #fffaf0, var(--cream) 60%, var(--cream-d));
+  box-shadow:inset 0 0 0 .7cqw #e7d3ae, 0 .9cqw 2cqw rgba(35,12,2,.4);
+  animation:plateSway 9s ease-in-out infinite;
+}
+@keyframes plateSway{0%,100%{transform:rotate(0deg);}50%{transform:rotate(1.4deg);}}
+.jalebi{width:6.4cqw; height:6.4cqw;}
+.jalebi .spin{inset:0; transition:transform 1.1s cubic-bezier(.34,1.4,.5,1);}
+.stage-wrap:hover .jalebi .spin, .stage-wrap.touch .jalebi .spin{transform:rotate(14deg);}
+/* each jalebi: broken concentric rings = flat spiral */
+.jalebi .ring{
+  border-radius:50%;
+  border:1.15cqw solid #f28c1b;
+  box-shadow:inset 0 0 .5cqw rgba(255,240,200,.8), 0 .25cqw .5cqw rgba(150,70,5,.35);
+}
+.jalebi .r1{inset:0; border-top-color:transparent; transform:rotate(35deg);}
+.jalebi .r2{inset:1.35cqw; border-right-color:transparent; transform:rotate(-70deg); border-color:#f79d2e; border-right-color:transparent;}
+.jalebi .r3{inset:2.55cqw; background:#f28c1b; border:none; box-shadow:inset -0.2cqw -0.25cqw .4cqw rgba(150,70,5,.5);}
+/* syrup gloss */
+.jalebi::after{
+  content:""; left:16%; top:12%; width:34%; height:22%;
+  background:rgba(255,255,255,.55); border-radius:50%; transform:rotate(-25deg);
+}
+.jalebi.j1{left:2.6cqw; top:2.4cqw;}
+.jalebi.j2{left:9.2cqw; top:5.4cqw; transform:scale(.92) rotate(40deg);}
+.jalebi.j3{left:5.2cqw; top:9.6cqw; transform:scale(.85) rotate(-70deg);}
+
+/* --- lassi jug, top-right --- */
+.lassi{
+  left:66.5cqw; top:14.5cqw; width:15.5cqw; height:15.5cqw; border-radius:50%;
+  background:conic-gradient(from 40deg, var(--terra), #a95936 90deg, #e08a5f 170deg, var(--terra) 260deg, #b5613c 330deg, var(--terra));
+  box-shadow:0 .9cqw 2cqw rgba(35,12,2,.4), inset 0 0 .7cqw rgba(255,230,200,.5);
+}
+.lassi .grip{ /* jug handle seen from above */
+  left:14cqw; top:5.4cqw; width:5.4cqw; height:4.7cqw;
+  border-radius:0 3cqw 3cqw 0;
+  background:linear-gradient(180deg, #d67f52, #a95936);
+  box-shadow:0 .5cqw 1cqw rgba(35,12,2,.35);
+}
+.lassi .milk{
+  inset:1.9cqw; border-radius:50%;
+  background:
+    radial-gradient(circle at 34% 30%, #ffffff, var(--lassi) 55%, #efe6d2);
+  box-shadow:inset 0 .5cqw 1.2cqw rgba(120,80,30,.28);
+  overflow:hidden;
+}
+/* slow idle sheen — the drink is alive */
+.lassi .sheen{
+  inset:-20%;
+  background:conic-gradient(from 0deg, transparent 0deg, rgba(255,255,255,.5) 30deg, transparent 70deg);
+  animation:sheenTurn 11s linear infinite;
+}
+@keyframes sheenTurn{to{transform:rotate(360deg);}}
+/* froth flecks */
+.lassi .milk::after{
+  content:""; inset:0;
+  background:
+    radial-gradient(.6cqw .6cqw at 28% 62%, #fff 45%, transparent 50%),
+    radial-gradient(.5cqw .5cqw at 62% 34%, #fff 45%, transparent 50%),
+    radial-gradient(.45cqw .45cqw at 66% 66%, #fff 45%, transparent 50%);
+  opacity:.8;
+}
+/* ripple ring on hover */
+.lassi .ripple{
+  left:50%; top:50%; width:3cqw; height:3cqw; margin:-1.5cqw; border-radius:50%;
+  border:.28cqw solid rgba(180,150,100,.55);
+  opacity:0; animation:ripple 2.6s ease-out infinite;
+}
+@keyframes ripple{0%{transform:scale(.4); opacity:0;} 25%{opacity:.7;} 100%{transform:scale(3.4); opacity:0;}}
+.stage-wrap:hover .lassi .ripple, .stage-wrap.touch .lassi .ripple{opacity:1;}
+
+/* --- lassi glass, poured and waiting beside the jug --- */
+.glass{
+  left:80cqw; top:33cqw; width:9.5cqw; height:9.5cqw; border-radius:50%;
+  background:conic-gradient(from 30deg, #cfc8bd, #eee9e0 90deg, #f7f4ee 150deg, #d7d0c4 240deg, #ece6dc 320deg, #cfc8bd);
+  box-shadow:0 .8cqw 1.8cqw rgba(35,12,2,.35), inset 0 0 .5cqw rgba(255,255,255,.6);
+}
+/* glass rim highlight — the thickness of the tumbler */
+.glass::before{
+  content:""; inset:.35cqw; border-radius:50%;
+  box-shadow:inset 0 0 0 .3cqw rgba(255,255,255,.55);
+}
+.glass .drink{
+  inset:1.35cqw; border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #ffffff, var(--lassi) 55%, #efe6d2);
+  box-shadow:inset 0 .4cqw 1cqw rgba(120,80,30,.25);
+  overflow:hidden;
+}
+.glass .drink .sheen{
+  inset:-20%;
+  background:conic-gradient(from 0deg, transparent 0deg, rgba(255,255,255,.5) 30deg, transparent 70deg);
+  animation:sheenTurn 13s linear infinite;
+}
+/* froth + a dusting of cardamom on top */
+.glass .drink::after{
+  content:""; inset:0;
+  background:
+    radial-gradient(.5cqw .5cqw at 34% 40%, #fff 45%, transparent 50%),
+    radial-gradient(.45cqw .45cqw at 60% 34%, #fff 45%, transparent 50%),
+    radial-gradient(.28cqw .28cqw at 52% 58%, #b98a4e 45%, transparent 50%),
+    radial-gradient(.24cqw .24cqw at 40% 62%, #a5763d 45%, transparent 50%);
+  opacity:.85;
+}
+
+/* --- raita bowl, right --- */
+.raita{
+  left:66cqw; top:52.5cqw; width:14.5cqw; height:14.5cqw; border-radius:50%;
+  background:conic-gradient(from 120deg, var(--brass1), var(--brass2) 100deg, var(--brass4) 190deg, var(--brass3) 280deg, var(--brass1));
+  box-shadow:0 .9cqw 2cqw rgba(35,12,2,.4), inset 0 0 .8cqw rgba(255,240,200,.65);
+}
+.raita .yog{
+  inset:1.8cqw; border-radius:50%;
+  background:radial-gradient(circle at 36% 30%, #ffffff, #fbf5e8 55%, #efe4cd);
+  box-shadow:inset 0 .5cqw 1.3cqw rgba(120,80,30,.25);
+}
+.raita .swirl{
+  inset:2.6cqw; border-radius:50%;
+  background:conic-gradient(from 0deg, transparent 0deg, rgba(200,180,140,.28) 40deg, transparent 90deg, rgba(200,180,140,.2) 200deg, transparent 260deg);
+  animation:sheenTurn 16s linear infinite reverse;
+}
+/* cucumber + mint on top */
+.raita .yog::after{
+  content:""; inset:0;
+  background:
+    radial-gradient(1.15cqw 1.15cqw at 34% 40%, #bfe3a8 40%, #7fb768 41% 58%, transparent 59%),
+    radial-gradient(1cqw 1cqw at 60% 62%, #bfe3a8 40%, #7fb768 41% 58%, transparent 59%),
+    radial-gradient(.9cqw .9cqw at 62% 32%, #bfe3a8 40%, #7fb768 41% 58%, transparent 59%),
+    radial-gradient(.5cqw .5cqw at 44% 66%, var(--mint-d) 45%, transparent 50%);
+}
+
+/* --- empty serving plate, lower-left --- */
+.plate{
+  left:20cqw; top:54cqw; width:20cqw; height:20cqw; border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #fffaf0, var(--cream) 55%, var(--cream-d));
+  box-shadow:inset 0 0 0 .7cqw #e7d3ae, inset 0 0 0 1.9cqw rgba(63,157,107,.0), 0 .9cqw 2cqw rgba(35,12,2,.4);
+}
+.plate::before{ /* painted mint border, a nod to hand-glazed pottery */
+  content:""; inset:1.3cqw; border-radius:50%;
+  border:.32cqw dashed rgba(63,157,107,.5);
+}
+/* small teaspoon resting on the rim of the plate */
+.plate-spoon{
+  left:33cqw; top:66cqw; width:0; height:0;
+  transform:rotate(28deg); z-index:6;
+}
+.plate-spoon .ps-bowl{
+  left:-1.5cqw; top:-1.9cqw; width:3cqw; height:3.9cqw;
+  border-radius:50% 50% 46% 46%/56% 56% 44% 44%;
+  background:radial-gradient(circle at 36% 32%, #f6f2ea, #d8d2c4 55%, #b7b0a0);
+  box-shadow:inset 0 .25cqw .5cqw rgba(90,85,70,.45), 0 .3cqw .55cqw rgba(35,12,2,.35);
+}
+.plate-spoon .ps-handle{
+  left:-0.55cqw; top:1.7cqw; width:1.1cqw; height:7cqw; border-radius:.7cqw;
+  background:linear-gradient(90deg, #b7b0a0, #eae5da 50%, #cfc8ba);
+  box-shadow:0 .3cqw .55cqw rgba(35,12,2,.3);
+}
+/* warm glow behind the plate for the flourish */
+.glow{
+  left:14cqw; top:48cqw; width:32cqw; height:32cqw; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,196,90,.55), transparent 62%);
+  opacity:0; animation:glow var(--T) ease-in-out infinite; z-index:2;
+}
+@keyframes glow{0%,82%,90%,100%{opacity:0;} 85%,88%{opacity:.9;}}
+
+/* served biryani appears on the plate — built up in two scoops */
+.serving-rice{
+  left:26.5cqw; top:62cqw; width:7.6cqw; height:6.4cqw;
+  border-radius:52% 48% 55% 45%/55% 52% 48% 45%;
+  background:
+    radial-gradient(2cqw 1.6cqw at 30% 34%, var(--rice-w) 0 55%, transparent 60%),
+    radial-gradient(2cqw 1.8cqw at 68% 60%, var(--saffron) 0 40%, transparent 60%),
+    radial-gradient(circle, #f6d98a 0 60%, var(--rice-y));
+  box-shadow:0 .3cqw .7cqw rgba(140,80,10,.3);
+  opacity:0; transform:scale(.4);
+  animation:serveRice var(--T) ease-out infinite; z-index:3;
+}
+.serving-rice::after{ /* individual grains settling */
+  content:""; inset:8%;
+  background:
+    radial-gradient(1.35cqw .42cqw at 26% 28%, var(--rice-w) 60%, transparent 61%),
+    radial-gradient(1.35cqw .42cqw at 64% 22%, var(--rice-w) 60%, transparent 61%),
+    radial-gradient(1.3cqw .4cqw at 42% 56%, #fceccb 60%, transparent 61%),
+    radial-gradient(1.3cqw .4cqw at 70% 72%, var(--rice-w) 60%, transparent 61%),
+    radial-gradient(1.2cqw .4cqw at 24% 74%, var(--rice-y) 60%, transparent 61%);
+}
+@keyframes serveRice{
+  0%,42.5%{opacity:0; transform:scale(.3) rotate(-8deg);}
+  44%   {opacity:1; transform:scale(1.14) rotate(2deg);}
+  45%   {transform:scale(.94) rotate(0deg);}
+  46%,95%{opacity:1; transform:scale(1);}
+  99.5%,100%{opacity:0; transform:scale(1);}
+}
+/* second mound completes the pile after scoop 2 */
+.serving-rice.second{
+  left:29.5cqw; top:63cqw; width:9.4cqw; height:8cqw; z-index:4;
+  animation-name:serveRice2;
+}
+@keyframes serveRice2{
+  0%,59.5%{opacity:0; transform:scale(.3) rotate(6deg);}
+  61%   {opacity:1; transform:scale(1.14) rotate(-3deg);}
+  62%   {transform:scale(.94) rotate(0deg);}
+  63%,95%{opacity:1; transform:scale(1);}
+  99.5%,100%{opacity:0; transform:scale(1);}
+}
+/* dollop of raita beside it */
+.serving-raita{
+  left:31.6cqw; top:65.6cqw; width:4.6cqw; height:4.2cqw;
+  border-radius:55% 45% 50% 50%/50% 55% 45% 50%;
+  background:radial-gradient(circle at 35% 30%, #ffffff, #f4ecd9);
+  box-shadow:0 .25cqw .5cqw rgba(140,80,10,.25);
+  opacity:0; transform:scale(.4);
+  animation:serveRaita var(--T) ease-out infinite; z-index:5;
+}
+.serving-raita::after{
+  content:""; left:30%; top:34%; width:1.1cqw; height:1.1cqw; border-radius:50%;
+  background:radial-gradient(circle, #bfe3a8 40%, #7fb768 41% 58%, transparent 59%);
+}
+@keyframes serveRaita{
+  0%,74.5%{opacity:0; transform:scale(.4);}
+  76%   {opacity:1; transform:scale(1.14);}
+  77%   {transform:scale(.97);}
+  78%,95%{opacity:1; transform:scale(1);}
+  99.5%,100%{opacity:0; transform:scale(1);}
+}
+
+/* ============================================================
+   THE SERVING SPOON (resting) — brass, beside the handi
+   ============================================================ */
+.spoon-rest{
+  left:62cqw; top:72cqw; width:0; height:0;
+  transform:rotate(-52deg);
+  animation:spoonRest var(--T) linear infinite; z-index:5;
+}
+@keyframes spoonRest{
+  0%,22.4%{opacity:1;} 22.6%,79.6%{opacity:0;} 80%,100%{opacity:1;}
+}
+.spoon-bowl{
+  left:-2.75cqw; top:-3.3cqw; width:5.5cqw; height:6.6cqw;
+  border-radius:50% 50% 46% 46%/56% 56% 44% 44%;
+  background:radial-gradient(circle at 36% 32%, var(--brass4), var(--brass1) 45%, var(--brass2) 80%, var(--brass3));
+  box-shadow:inset 0 .35cqw .9cqw rgba(90,55,10,.55), 0 .4cqw .9cqw rgba(35,12,2,.4);
+  overflow:hidden;
+}
+.spoon-handle{
+  left:-1cqw; top:2.9cqw; width:2cqw; height:11.5cqw; border-radius:1cqw;
+  background:linear-gradient(90deg, var(--brass3), var(--brass1) 45%, var(--brass4) 55%, var(--brass2));
+  box-shadow:0 .4cqw .9cqw rgba(35,12,2,.4);
+}
+/* glint sweep, wakes on hover/tap */
+.glint{
+  inset:-30%;
+  background:linear-gradient(115deg, transparent 42%, rgba(255,255,255,.85) 50%, transparent 58%);
+  transform:translateX(-120%);
+  animation:glint 2.4s ease-in-out infinite paused;
+}
+@keyframes glint{0%{transform:translateX(-120%);} 60%,100%{transform:translateX(120%);}}
+.stage-wrap:hover .glint, .stage-wrap.touch .glint{animation-play-state:running;}
+
+/* ============================================================
+   THE HAND — mehndi, bangles, and 60 seconds of grace
+   grip point = (0,0) of .hand; fingers point "up" pre-rotation
+   ============================================================ */
+.hand{
+  left:0; top:0; width:0; height:0; z-index:50;
+  animation:handPath var(--T) ease-in-out infinite;
+}
+@keyframes handPath{
+  0%,16%  {transform:translate(125cqw,125cqw) rotate(-20deg) scale(1);}
+  /* enter + grab the big spoon */
+  23%     {transform:translate(62cqw,74cqw) rotate(-40deg) scale(1);}
+  26%     {transform:translate(62cqw,74cqw) rotate(-40deg) scale(1);}
+  /* --- SCOOP 1: dip in pot --- */
+  32%     {transform:translate(54.5cqw,53cqw) rotate(-28deg) scale(1);}
+  34.5%   {transform:translate(54.5cqw,56cqw) rotate(-28deg) scale(.955);}
+  37%     {transform:translate(54.5cqw,54cqw) rotate(-28deg) scale(1);}
+  /* carry to plate + serve mound 1 */
+  42%     {transform:translate(33.5cqw,70cqw) rotate(-26deg) scale(1);}
+  43.5%   {transform:translate(33.5cqw,70cqw) rotate(-42deg) scale(1);}
+  45%     {transform:translate(33.5cqw,70cqw) rotate(-28deg) scale(1);}
+  /* --- SCOOP 2: back to pot, dip again --- */
+  50%     {transform:translate(55.5cqw,54cqw) rotate(-30deg) scale(1);}
+  52%     {transform:translate(55.5cqw,57cqw) rotate(-30deg) scale(.955);}
+  54%     {transform:translate(55.5cqw,55cqw) rotate(-30deg) scale(1);}
+  /* carry to plate + serve mound 2 */
+  59%     {transform:translate(34.5cqw,69.5cqw) rotate(-26deg) scale(1);}
+  60.5%   {transform:translate(34.5cqw,69.5cqw) rotate(-42deg) scale(1);}
+  62%     {transform:translate(34.5cqw,69.5cqw) rotate(-28deg) scale(1);}
+  /* --- RAITA: dip in raita bowl --- */
+  67%     {transform:translate(73.5cqw,62.5cqw) rotate(-34deg) scale(1);}
+  69%     {transform:translate(73.5cqw,64.2cqw) rotate(-34deg) scale(.96);}
+  70.5%   {transform:translate(73.5cqw,62.5cqw) rotate(-34deg) scale(1);}
+  /* serve raita beside the rice */
+  74%     {transform:translate(33.8cqw,69.4cqw) rotate(-30deg) scale(1);}
+  75.5%   {transform:translate(33.8cqw,69.4cqw) rotate(-43deg) scale(1);}
+  77%     {transform:translate(33.8cqw,69.4cqw) rotate(-30deg) scale(1);}
+  /* return the big spoon to rest */
+  80%     {transform:translate(62cqw,74cqw) rotate(-40deg) scale(1);}
+  82.5%   {transform:translate(66cqw,80cqw) rotate(-30deg) scale(1);}
+  /* flourish pause, then exit */
+  88%     {transform:translate(66cqw,80cqw) rotate(-30deg) scale(1);}
+  94%,100%{transform:translate(125cqw,125cqw) rotate(-16deg) scale(1);}
+}
+/* soft shadow so the hand floats above the table */
+.hand-inner{left:0; top:0; width:0; height:0; transform:scaleX(-1);}
+.hand-shadow{
+  left:-6.5cqw; top:2cqw; width:14cqw; height:26cqw; border-radius:6cqw;
+  background:rgba(40,15,5,.22); filter:blur(1.1cqw);
+  transform:translate(1.4cqw,1.8cqw);
+}
+/* forearm reaching off toward bottom-right */
+.forearm{
+  left:-4.4cqw; top:13.5cqw; width:8.8cqw; height:24cqw; border-radius:4.4cqw;
+  background:linear-gradient(90deg, var(--skin-d), var(--skin) 40%, #f2c298 60%, var(--skin-d));
+}
+/* kurta sleeve edge, deep red with gold trim */
+.sleeve{
+  left:-5.6cqw; top:24cqw; width:11.2cqw; height:16cqw; border-radius:5cqw 5cqw 3cqw 3cqw;
+  background:linear-gradient(90deg, #7e2418, var(--red) 45%, #c14a37 60%, #7e2418);
+  box-shadow:inset 0 .9cqw 0 #e0a83f;
+}
+.palm{
+  left:-5.5cqw; top:1.8cqw; width:11cqw; height:12.5cqw;
+  border-radius:46% 46% 42% 42%/50% 50% 44% 44%;
+  background:radial-gradient(circle at 38% 30%, #f4c69c, var(--skin) 60%, var(--skin-d));
+}
+/* mehndi medallion on the back of the hand */
+.palm::before{
+  content:""; inset:0;
+  background:
+    radial-gradient(circle at 50% 46%, var(--henna) 0 .8cqw, transparent .85cqw),
+    radial-gradient(circle at 50% 46%, transparent 0 1.35cqw, var(--henna) 1.4cqw 1.7cqw, transparent 1.75cqw),
+    radial-gradient(.5cqw .5cqw at 50% 22%, var(--henna) 45%, transparent 50%),
+    radial-gradient(.5cqw .5cqw at 30% 34%, var(--henna) 45%, transparent 50%),
+    radial-gradient(.5cqw .5cqw at 70% 34%, var(--henna) 45%, transparent 50%),
+    radial-gradient(.5cqw .5cqw at 26% 58%, var(--henna) 45%, transparent 50%),
+    radial-gradient(.5cqw .5cqw at 74% 58%, var(--henna) 45%, transparent 50%),
+    radial-gradient(.5cqw .5cqw at 38% 74%, var(--henna) 45%, transparent 50%),
+    radial-gradient(.5cqw .5cqw at 62% 74%, var(--henna) 45%, transparent 50%);
+  border-radius:inherit; opacity:.85;
+}
+/* mehndi vine to the wrist */
+.palm::after{
+  content:""; left:44%; top:74%; width:12%; height:34%;
+  background:
+    radial-gradient(.45cqw .45cqw at 50% 12%, var(--henna) 45%, transparent 50%),
+    radial-gradient(.45cqw .45cqw at 50% 46%, var(--henna) 45%, transparent 50%),
+    radial-gradient(.45cqw .45cqw at 50% 80%, var(--henna) 45%, transparent 50%);
+  opacity:.85;
+}
+.finger{
+  width:2.55cqw; border-radius:1.3cqw;
+  background:linear-gradient(90deg, var(--skin-d), var(--skin) 40%, #f2c298 60%, var(--skin-d));
+  transform-origin:50% 100%;
+}
+/* mehndi dipped fingertips + dot */
+.finger::before{
+  content:""; left:0; top:0; width:100%; height:1.5cqw; border-radius:1.3cqw 1.3cqw .4cqw .4cqw;
+  background:var(--henna); opacity:.8;
+}
+.finger::after{
+  content:""; left:50%; top:2.5cqw; width:.55cqw; height:.55cqw; margin-left:-0.275cqw;
+  border-radius:50%; background:var(--henna); opacity:.8;
+}
+.finger.f1{left:-4.9cqw; top:-3.4cqw; height:7.4cqw; transform:rotate(-7deg);}
+.finger.f2{left:-1.9cqw; top:-4.7cqw; height:8.6cqw; transform:rotate(-2deg);}
+.finger.f3{left: 1.0cqw; top:-4.4cqw; height:8.2cqw; transform:rotate(3deg);}
+.finger.f4{left: 3.7cqw; top:-3.0cqw; height:6.8cqw; transform:rotate(8deg);}
+.thumb{
+  left:4.6cqw; top:5.4cqw; width:2.9cqw; height:6.6cqw; border-radius:1.5cqw;
+  background:linear-gradient(90deg, var(--skin) 40%, #f2c298 60%, var(--skin-d));
+  transform:rotate(-38deg); transform-origin:50% 90%;
+}
+.thumb::before{
+  content:""; left:0; top:0; width:100%; height:1.4cqw; border-radius:1.5cqw 1.5cqw .4cqw .4cqw;
+  background:var(--henna); opacity:.8;
+}
+/* gold bangles across the wrist */
+.bangle{
+  left:-5.9cqw; width:11.8cqw; height:2.1cqw; border-radius:50%;
+  border:.55cqw solid #e3b23c;
+  box-shadow:inset 0 .2cqw .3cqw rgba(120,70,5,.6), 0 .25cqw .4cqw rgba(60,25,5,.4);
+  overflow:hidden;
+}
+.bangle.b1{top:15.2cqw;}
+.bangle.b2{top:18.0cqw; border-color:#d29a2b;}
+.bangle.b3{top:20.8cqw; border-color:#f0c65a; height:1.9cqw;}
+/* bangle shimmer on hover/tap */
+.bangle::after{
+  content:""; inset:-60% -20%;
+  background:linear-gradient(110deg, transparent 40%, rgba(255,255,255,.9) 50%, transparent 60%);
+  transform:translateX(-130%);
+  animation:glint 1.9s ease-in-out infinite paused;
+}
+.stage-wrap:hover .bangle::after, .stage-wrap.touch .bangle::after{animation-play-state:running;}
+
+/* the spoon while held — appears exactly when the resting one hides */
+.spoon-held{
+  left:0; top:0; width:0; height:0; opacity:0;
+  animation:spoonHeld var(--T) linear infinite;
+}
+@keyframes spoonHeld{
+  0%,22.4%{opacity:0;} 22.6%,79.6%{opacity:1;} 80%,100%{opacity:0;}
+}
+.spoon-held .spoon-bowl{left:-2.75cqw; top:-10.2cqw;}
+.spoon-held .spoon-handle{left:-1cqw; top:-4.2cqw; height:9.6cqw;}
+/* biryani riding the spoon */
+.blob-rice{
+  left:-2.1cqw; top:-9.4cqw; width:4.2cqw; height:4.6cqw;
+  border-radius:50% 50% 46% 46%/56% 56% 44% 44%;
+  background:radial-gradient(circle at 34% 30%, var(--rice-w), #f6d98a 55%, var(--rice-y));
+  box-shadow:inset 0 .2cqw .5cqw rgba(140,80,10,.3);
+  opacity:0; animation:blobRice var(--T) linear infinite;
+}
+.blob-rice::after{
+  content:""; inset:12%;
+  background:
+    radial-gradient(1.1cqw .35cqw at 30% 30%, var(--rice-w) 60%, transparent 61%),
+    radial-gradient(1.1cqw .35cqw at 62% 55%, var(--saffron) 60%, transparent 61%),
+    radial-gradient(1cqw .32cqw at 40% 72%, #fceccb 60%, transparent 61%);
+}
+@keyframes blobRice{
+  0%,31%{opacity:0;}
+  34.5%,42%{opacity:1;}          /* scoop 1: full while carrying */
+  44%,49%{opacity:0;}            /* emptied onto plate, empty back to pot */
+  52%,59%{opacity:1;}            /* scoop 2: full while carrying */
+  61%,100%{opacity:0;}           /* emptied, stays empty through raita */
+}
+/* raita riding the spoon */
+.blob-raita{
+  left:-1.9cqw; top:-9.2cqw; width:3.8cqw; height:4cqw;
+  border-radius:50%;
+  background:radial-gradient(circle at 34% 30%, #ffffff, #f4ecd9);
+  opacity:0; animation:blobRaita var(--T) linear infinite;
+}
+@keyframes blobRaita{
+  0%,68.5%{opacity:0;} 69.5%,74%{opacity:1;} 75.5%,100%{opacity:0;}
+}
+
+/* ============================================================
+   THE FLOURISH — a quiet "perfect"
+   ============================================================ */
+.sparkle{
+  left:36cqw; top:57cqw; width:5cqw; height:5cqw; z-index:60;
+  opacity:0; animation:sparkle var(--T) ease-in-out infinite;
+}
+.sparkle::before,.sparkle::after{
+  content:""; left:50%; top:0; width:.75cqw; height:100%; margin-left:-0.375cqw;
+  background:radial-gradient(circle, #fff, rgba(255,220,140,.9) 40%, transparent 75%);
+  border-radius:50%;
+}
+.sparkle::after{transform:rotate(90deg);}
+.sparkle .s2{
+  left:-4cqw; top:5.5cqw; width:2.6cqw; height:2.6cqw;
+}
+.sparkle .s2::before,.sparkle .s2::after{
+  content:""; position:absolute; left:50%; top:0; width:.5cqw; height:100%; margin-left:-0.25cqw;
+  background:radial-gradient(circle, #fff, rgba(255,220,140,.85) 40%, transparent 75%);
+  border-radius:50%;
+}
+.sparkle .s2::after{transform:rotate(90deg);}
+@keyframes sparkle{
+  0%,83%  {opacity:0; transform:scale(.2) rotate(0deg);}
+  85.5%   {opacity:1; transform:scale(1.15) rotate(40deg);}
+  87%     {opacity:.9; transform:scale(.9) rotate(70deg);}
+  89.5%,100%{opacity:0; transform:scale(.4) rotate(100deg);}
+}
+
+/* ============================================================
+   TRUCK-ART TITLE CARD — the closing "phool patti" panel
+   Rises after the meal is served; holds through the loop reset.
+   ============================================================ */
+.truckart{
+  left:8cqw; top:32cqw; width:84cqw; height:36cqw; z-index:80;
+  opacity:0; transform:translateY(4cqw) scale(.92);
+  transform-origin:50% 50%;
+  animation:truckReveal var(--T) cubic-bezier(.34,1.4,.5,1) infinite;
+  pointer-events:none;
+}
+.truckart svg{left:0; top:0; width:100%; height:100%; overflow:visible;}
+@keyframes truckReveal{
+  /* invisible while the hand works */
+  0%,88%   {opacity:0; transform:translateY(4cqw) scale(.9);}
+  /* springs up as the closing flourish */
+  91.5%    {opacity:1; transform:translateY(-0.4cqw) scale(1.03);}
+  93%      {transform:translateY(0) scale(1);}
+  /* holds proudly, then bows out just before the loop restarts */
+  93.5%,97%{opacity:1; transform:translateY(0) scale(1);}
+  99.5%,100%{opacity:0; transform:translateY(1.2cqw) scale(.97);}
+}
+/* soft scrim so the panel pops off the busy table */
+.scrim{
+  left:0; top:0; width:100%; height:100%; z-index:78;
+  background:radial-gradient(circle at 50% 50%, rgba(40,14,6,.34), rgba(40,14,6,.12) 70%);
+  opacity:0; animation:scrimFade var(--T) ease-in-out infinite; pointer-events:none;
+}
+@keyframes scrimFade{
+  0%,88%{opacity:0;} 92%,97%{opacity:1;} 99.5%,100%{opacity:0;}
+}
+/* the little chained-bead swing that trims real truck panels */
+@keyframes beadShine{0%,100%{opacity:.55;} 50%{opacity:1;}}
+
+/* ============================================================
+   ACCESSIBILITY — a still life for reduced motion
+   ============================================================ */
+@media (prefers-reduced-motion: reduce){
+  .stage-wrap *{animation:none !important; transition:none !important;}
+  .hand{transform:translate(125cqw,125cqw);}   /* rests offscreen */
+  .puff{opacity:.35; transform:scale(1.2);}    /* gentle standing steam */
+  .puff.boost{opacity:0;}
+  .steam{opacity:.8;}
+  .truckart{opacity:1; transform:none;}        /* show the title, held */
+  .scrim{opacity:.5;}
+}
+</style>
+</head>
+<body>
+<div class="stage-wrap" id="wrap" aria-label="A top-down illustration of a Pakistani family table: a hand with mehndi serves steaming chicken biryani and raita onto a plate, surrounded by jalebis, lassi, and raita.">
+  <div class="stage">
+
+    <div class="table"></div>
+
+    <!-- warm glow flourish sits under the plate food -->
+    <div class="glow"></div>
+
+    <!-- supporting cast -->
+    <div class="jalebi-plate">
+      <div class="jalebi j1"><div class="spin"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div></div></div>
+      <div class="jalebi j2"><div class="spin"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div></div></div>
+      <div class="jalebi j3"><div class="spin"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div></div></div>
+    </div>
+
+    <div class="lassi">
+      <div class="grip"></div>
+      <div class="milk"><div class="sheen"></div></div>
+      <div class="ripple"></div>
+    </div>
+
+    <div class="glass">
+      <div class="drink"><div class="sheen"></div></div>
+    </div>
+
+    <div class="raita">
+      <div class="yog"></div>
+      <div class="swirl"></div>
+    </div>
+
+    <div class="plate"></div>
+    <div class="plate-spoon"><div class="ps-bowl"></div><div class="ps-handle"></div></div>
+    <div class="serving-rice"></div>
+    <div class="serving-rice second"></div>
+    <div class="serving-raita"></div>
+
+    <!-- centerpiece -->
+    <div class="handi-handle l"></div>
+    <div class="handi-handle r"></div>
+    <div class="handi"></div>
+    <div class="biryani"></div>
+    <div id="grains"></div>
+    <div class="chicken c1"><div class="meat"></div><div class="bone"></div></div>
+    <div class="chicken c2"><div class="meat"></div><div class="bone"></div></div>
+    <div class="chicken c3"><div class="meat"></div><div class="bone"></div></div>
+    <div class="coriander"></div>
+    <div class="leaf m1"></div>
+    <div class="leaf m2"></div>
+    <div class="leaf m3"></div>
+    <div class="leaf m4"></div>
+    <div class="lemon"></div>
+    <div class="chili h1"></div>
+    <div class="chili h2"></div>
+
+    <!-- resting serving spoon -->
+    <div class="spoon-rest">
+      <div class="spoon-bowl"><div class="glint"></div></div>
+      <div class="spoon-handle"><div class="glint"></div></div>
+    </div>
+
+    <!-- steam, above the pot -->
+    <div class="steam">
+      <div class="puff p1"></div><div class="puff p2"></div><div class="puff p3"></div>
+      <div class="puff p4"></div><div class="puff p5"></div>
+      <div class="puff boost b1"></div><div class="puff boost b2"></div>
+    </div>
+
+    <!-- the hand -->
+    <div class="hand">
+      <div class="hand-inner">
+      <div class="hand-shadow"></div>
+      <div class="forearm"></div>
+      <div class="sleeve"></div>
+      <div class="bangle b1"></div>
+      <div class="bangle b2"></div>
+      <div class="bangle b3"></div>
+      <div class="palm"></div>
+      <div class="finger f1"></div>
+      <div class="finger f2"></div>
+      <div class="finger f3"></div>
+      <div class="finger f4"></div>
+      <div class="thumb"></div>
+      <div class="spoon-held">
+        <div class="spoon-bowl"></div>
+        <div class="spoon-handle"></div>
+        <div class="blob-rice"></div>
+        <div class="blob-raita"></div>
+      </div>
+      </div>
+    </div>
+
+    <div class="sparkle"><div class="s2"></div></div>
+
+    <!-- soft scrim behind the closing title -->
+    <div class="scrim"></div>
+
+    <!-- ================= TRUCK-ART TITLE CARD ================= -->
+    <div class="truckart" aria-hidden="true">
+      <svg viewBox="0 0 840 360" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- yellow field with a warm gradient -->
+          <linearGradient id="field" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffd23f"/>
+            <stop offset="0.5" stop-color="#fbbf14"/>
+            <stop offset="1" stop-color="#f2a20c"/>
+          </linearGradient>
+          <linearGradient id="blueband" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2b6fd6"/>
+            <stop offset="1" stop-color="#1748a3"/>
+          </linearGradient>
+          <!-- chrome sweep for the BIRYANI letters -->
+          <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset="0.34" stop-color="#eaf3ff"/>
+            <stop offset="0.5" stop-color="#bcd7ff"/>
+            <stop offset="0.52" stop-color="#0f3d90"/>
+            <stop offset="0.62" stop-color="#2b6fd6"/>
+            <stop offset="1" stop-color="#0d3170"/>
+          </linearGradient>
+          <radialGradient id="mirror" cx="0.4" cy="0.35" r="0.75">
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset="0.4" stop-color="#cfe6ff"/>
+            <stop offset="1" stop-color="#2b6fd6"/>
+          </radialGradient>
+          <!-- one reusable floral rosette -->
+          <g id="rosette">
+            <circle r="22" fill="#e23b2e"/>
+            <g fill="#fff">
+              <circle cx="0" cy="-22" r="9"/><circle cx="16" cy="-16" r="9"/>
+              <circle cx="22" cy="0" r="9"/><circle cx="16" cy="16" r="9"/>
+              <circle cx="0" cy="22" r="9"/><circle cx="-16" cy="16" r="9"/>
+              <circle cx="-22" cy="0" r="9"/><circle cx="-16" cy="-16" r="9"/>
+            </g>
+            <circle r="13" fill="#2b6fd6"/>
+            <circle r="6" fill="#ffd23f"/>
+          </g>
+          <!-- one reusable peacock, painted flat -->
+          <g id="peacock">
+            <!-- tail fan -->
+            <g>
+              <path d="M0,0 Q-46,-30 -70,-6 Q-52,6 0,8 Z" fill="#1748a3"/>
+              <path d="M0,-2 Q-40,-46 -58,-30 Q-44,-12 0,4 Z" fill="#2b6fd6"/>
+              <path d="M0,-4 Q-24,-56 -40,-48 Q-30,-22 0,0 Z" fill="#3f9d6b"/>
+              <!-- eye spots -->
+              <circle cx="-58" cy="-12" r="7" fill="#ffd23f"/><circle cx="-58" cy="-12" r="3.4" fill="#e23b2e"/>
+              <circle cx="-46" cy="-30" r="6.5" fill="#ffd23f"/><circle cx="-46" cy="-30" r="3.2" fill="#e23b2e"/>
+              <circle cx="-28" cy="-40" r="6" fill="#ffd23f"/><circle cx="-28" cy="-40" r="3" fill="#e23b2e"/>
+            </g>
+            <!-- body + neck -->
+            <path d="M0,6 Q10,-10 6,-30 Q3,-42 14,-48 L20,-44 Q12,-40 14,-30 Q18,-8 8,10 Z" fill="#1748a3"/>
+            <circle cx="17" cy="-46" r="6.5" fill="#2b6fd6"/>
+            <path d="M22,-47 l10,-2 -8,6 Z" fill="#e23b2e"/>
+            <circle cx="18" cy="-48" r="1.7" fill="#fff"/>
+            <!-- crest -->
+            <path d="M15,-52 l-2,-7 M18,-52 l1,-7 M21,-51 l4,-6" stroke="#3f9d6b" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          </g>
+        </defs>
+
+        <!-- ===== panel plate with scalloped top & bottom ===== -->
+        <g>
+          <!-- outer blue frame (scalloped) -->
+          <path d="M18,58
+                   q0,-14 14,-14
+                   h776 q14,0 14,14
+                   v244 q0,14 -14,14
+                   h-776 q-14,0 -14,-14 Z" fill="url(#blueband)"/>
+          <!-- scallop bumps along top edge -->
+          <g fill="url(#blueband)">
+            <circle cx="70" cy="46" r="15"/><circle cx="130" cy="46" r="15"/><circle cx="190" cy="46" r="15"/>
+            <circle cx="250" cy="46" r="15"/><circle cx="310" cy="46" r="15"/><circle cx="370" cy="46" r="15"/>
+            <circle cx="430" cy="46" r="15"/><circle cx="490" cy="46" r="15"/><circle cx="550" cy="46" r="15"/>
+            <circle cx="610" cy="46" r="15"/><circle cx="670" cy="46" r="15"/><circle cx="730" cy="46" r="15"/>
+          </g>
+          <g fill="url(#blueband)">
+            <circle cx="70" cy="316" r="15"/><circle cx="130" cy="316" r="15"/><circle cx="190" cy="316" r="15"/>
+            <circle cx="250" cy="316" r="15"/><circle cx="310" cy="316" r="15"/><circle cx="370" cy="316" r="15"/>
+            <circle cx="430" cy="316" r="15"/><circle cx="490" cy="316" r="15"/><circle cx="550" cy="316" r="15"/>
+            <circle cx="610" cy="316" r="15"/><circle cx="670" cy="316" r="15"/><circle cx="730" cy="316" r="15"/>
+          </g>
+
+          <!-- red pinstripe ring between blue and yellow -->
+          <rect x="30" y="56" width="780" height="248" rx="14" fill="none" stroke="#e23b2e" stroke-width="6"/>
+
+          <!-- yellow field -->
+          <rect x="40" y="66" width="760" height="228" rx="10" fill="url(#field)"/>
+
+          <!-- inner chain-of-beads border -->
+          <rect x="56" y="82" width="728" height="196" rx="8" fill="none"
+                stroke="#1748a3" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
+          <rect x="62" y="88" width="716" height="184" rx="6" fill="none"
+                stroke="#e23b2e" stroke-width="2.5"/>
+        </g>
+
+        <!-- ===== corner rosettes ===== -->
+        <use href="#rosette" x="86"  y="112"/>
+        <use href="#rosette" x="754" y="112"/>
+        <use href="#rosette" x="86"  y="248"/>
+        <use href="#rosette" x="754" y="248"/>
+
+        <!-- ===== flanking peacocks ===== -->
+        <g transform="translate(168,196) scale(1.15)"><use href="#peacock"/></g>
+        <g transform="translate(672,196) scale(-1.15,1.15)"><use href="#peacock"/></g>
+
+        <!-- ===== mirror-work discs above & below the text ===== -->
+        <g class="beads">
+          <circle cx="360" cy="120" r="8" fill="url(#mirror)"/>
+          <circle cx="420" cy="116" r="9" fill="url(#mirror)"/>
+          <circle cx="480" cy="120" r="8" fill="url(#mirror)"/>
+        </g>
+
+        <!-- ===== the lettering ===== -->
+        <!-- small script line -->
+        <text x="420" y="150" text-anchor="middle"
+              font-family="'Brush Script MT','Segoe Script',cursive"
+              font-size="30" font-style="italic" fill="#e23b2e"
+              stroke="#7a1109" stroke-width="0.6" paint-order="stroke">Nation's flavour</text>
+
+        <!-- BIRYANI — big chrome letters with blue keyline -->
+        <text x="420" y="252" text-anchor="middle"
+              font-family="Georgia,'Times New Roman',serif"
+              font-size="96" font-weight="900" letter-spacing="4"
+              fill="url(#chrome)" stroke="#0f3d90" stroke-width="3.5"
+              paint-order="stroke">BIRYANI</text>
+        <!-- warm outer glow rim on the letters -->
+        <text x="420" y="252" text-anchor="middle"
+              font-family="Georgia,'Times New Roman',serif"
+              font-size="96" font-weight="900" letter-spacing="4"
+              fill="none" stroke="#ffd23f" stroke-width="7" opacity="0.35"
+              style="paint-order:stroke">BIRYANI</text>
+      </svg>
+    </div>
+    <!-- ===================================================== -->
+
+  </div>
+</div>
+
+<script>
+/* Minimal JS, two jobs only:
+   1. scatter rice grains (pure decoration, no animation logic)
+   2. mirror :hover interactions on touch devices           */
+(function(){
+  const g = document.getElementById('grains');
+  for(let i=0;i<48;i++){
+    const s=document.createElement('i');
+    s.className='grain'+(i%3===0?' saff':'');
+    const a=(i*137.5)*Math.PI/180;             /* golden-angle spread */
+    const r=2.5+((i*7.3)%11.5);                /* radius within the pot */
+    s.style.left=(15.5+Math.cos(a)*r)+'cqw';
+    s.style.top =(15.5+Math.sin(a)*r*0.96)+'cqw';
+    s.style.transform='rotate('+((i*53)%180)+'deg)';
+    g.appendChild(s);
+  }
+  const wrap=document.getElementById('wrap');
+  let t;
+  wrap.addEventListener('pointerdown',()=>{ 
+    wrap.classList.add('touch');
+    clearTimeout(t); t=setTimeout(()=>wrap.classList.remove('touch'),3000);
+  });
+})();
+</script>
+</body>
+</html>
